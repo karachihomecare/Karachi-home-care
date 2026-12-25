@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karachi Home Care</title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6b4f"><style>
+body{font-family:Arial;margin:0;background:#f4f7f5;color:#123}
+header{background:#0b6b4f;color:#fff;text-align:center;padding:22px}
+.wrap{max-width:520px;margin:auto;padding:14px}
+.btn{display:block;text-align:center;padding:14px;margin:10px 0;border-radius:10px;color:#fff;text-decoration:none;font-weight:bold;border:0;width:100%;font-size:16px}
+.wa{background:#25d366}.call{background:#123c33}.down{background:#1565c0}.share{background:#2e7d32}
+.card{background:#fff;border-radius:12px;padding:14px;margin:10px 0}
+.price{color:#0b6b4f;font-weight:bold}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #bbb;border-radius:9px;box-sizing:border-box}
+.small{text-align:center}.menu{display:flex;gap:8px;overflow:auto}
+.menu a{background:#fff;padding:8px 12px;border-radius:20px;white-space:nowrap;color:#0b6b4f;text-decoration:none;font-weight:bold}
+</style></head><body>
+<header><h1>Karachi Home Care</h1><p>Professional Nursing Care At Your Home</p></header>
+<div class="wrap"><p class="small"><b>Contact</b><br>WhatsApp / Call: 0316-2080307</p>
+<a class="btn wa" href="https://wa.me/923162080307">WhatsApp Par Message Karein</a>
+<a class="btn call" href="tel:+923162080307">Call Karein</a>
+<button class="btn down" id="installBtn">App Download Karein</button>
+<p class="small">App download karein, kyun ke ab ye app aap ki sari zarooraton ko poora karega.</p>
+<div class="menu" id="menu"></div><h2>Available Services</h2><div id="services"></div>
+<h2>Book Service</h2>
+<input id="name" placeholder="Your Name"><input id="phone" placeholder="Cell Number">
+<input id="address" placeholder="Current Home Location"><select id="service"></select>
+<button class="btn wa" onclick="book()">Confirm Booking</button>
+<button class="btn share" onclick="shareApp()">Share Karein</button>
+<p class="small">Is app ko aage share karein taake doosre bhi download kar saken.</p></div><script>
+const services=[["Child Cannulation with Drip","Rs. 1000"],["Adult Cannulation with Drip 100ml","Rs. 500"],["Drip 1000ml Extra Charges","Alag Charge"],["Venofer Injection","Rs. 1500"],["NG Tube Pass","Rs. 1000"],["Catheterization","Rs. 2000"],["Vaccination","Rs. 500"],["All Type of Physiotherapy","As per PT"],["Hygiene Care","Rs. 1000"],["NG Feeding","As per PT"],["PEG Tube Feeding","As per PT"],["Stitch Removal","Rs. 500"],["Small Dressing","Rs. 500"],["Large Dressing","Rs. 1000"],["Burn Dressing Small","Rs. 1000"],["Burn Dressing Medium","Rs. 1500"],["Burn Dressing Large","Rs. 2500"],["Bed Sore Dressing 2nd Degree","Rs. 1000"],["Bed Sore Dressing 3rd Degree","Rs. 1500"],["Chest Suction","Rs. 1000"],["Blood Transfusion","Rs. 5000"],["Full Bath for Bed Ridden Patient","Rs. 2000"],["Blood Pressure Check","Service ke saath"]];
+const cats=["All Services","Cannulation","Injection / Drip","Dressing","NG Tube / Catheter","Patient Care","Vaccination","Physiotherapy","Hygiene Care","NG Feeding","PEG Tube Feeding","Stitch Removal","Burn Dressing","Book Now"];
+menu.innerHTML=cats.map(c=>`<a href="#services">${c}</a>`).join("");
+servicesEl=document.getElementById("services");
+servicesEl.innerHTML=services.map((s,i)=>`<div class="card"><b>${s[0]}</b><p class="price">${s[1]}</p><button class="btn wa" onclick="pick(${i})">Book</button></div>`).join("");
+service.innerHTML=services.map(s=>`<option>${s[0]} - ${s[1]}</option>`).join("");
+function pick(i){service.selectedIndex=i;scrollTo(0,document.body.scrollHeight)}
+const SHEET_URL="YAHAN_GOOGLE_SHEET_WALA_LINK";
+function book(){let d={name:name.value,phone:phone.value,address:address.value,service:service.value};
+if(SHEET_URL.startsWith("http"))fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(d)});
+location.href="https://wa.me/923162080307?text="+encodeURIComponent(`Assalamualaikum, booking karni hai.\nName: ${d.name}\nNumber: ${d.phone}\nPata: ${d.address}\nService: ${d.service}`)}
+function shareApp(){let data={title:"Karachi Home Care",text:"Karachi Home Care app download karein, kyun ke ab ye app aap ki sari zarooraton ko poora karega:",url:location.href};
+if(navigator.share)navigator.share(data);else{navigator.clipboard.writeText(data.text+" "+data.url);alert("Link copy ho gaya")}}
+let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+installBtn.onclick=()=>{if(deferred)deferred.prompt();else alert("Browser menu se Install App ya Add to Home Screen dabao")};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
